@@ -113,5 +113,6 @@ function missionEvent(k){ const m=M[mi]; if(!m||!m.need.includes(k)) return; got
    else { tone(false); b.classList.add('wrong'); fbz.innerHTML=`<div class="fb no">✘ ${m.fb[i]}</div>`; } }); } }
 function finish(){ Object.values(sprites).forEach(s=>s.visible=true); controls.autoRotate=true;
  panel.innerHTML=`<div class="center"><div class="big">⛵ وصلتَ إلى الميناء!</div><p>قارنتَ بين أشكال اليابسة، وقرأتَ الخريطة، وربطتَ بين الماء والحياة.</p><a class="btn turq" href="quiz.html">تحدّي الشراع (التقييم) ⬅</a></div>`; }
+window.__dana={sprites,camera,controls}; // للاختبار الآلي فقط
 render();
 </script></body></html>
