@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>🤿 تحدّي الغوّاص – تقييم المسار</title><link rel="stylesheet" href="../assets/css/theme.css"></head>
 <body><main><span class="tag t-diver">تقييم المسار</span><h1>🤿 تحدّي الغوّاص</h1>
-<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>أجب عن الأسئلة. بعد كل إجابة ستظهر لك <b>تغذية راجعة</b> تشرح السبب. إن أخطأت، اقرأ التلميح وحاول مرّة أخرى.</div></div>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>أجب عن <b>سؤال التحدّي</b>. بعد إجابتك ستظهر لك <b>تغذية راجعة</b> تشرح السبب. إن أخطأت، اقرأ التلميح وحاول مرّة أخرى.</div></div>
 <div id="quiz"></div><div id="result"></div></main>
 <script type="module">
 import {header, runQuiz, addPearl, tone} from '../assets/js/common.js';
@@ -12,8 +12,8 @@ runQuiz(document.getElementById('quiz'), {mode:'formative', badge:A.title,
  onFinish(r){ document.getElementById('quiz').innerHTML=''; const pass = r.correct >= A.pass;
   const miss = r.answers.map((a,i)=>a.ok?null:i+1).filter(Boolean);
   if(pass){ addPearl('diver'); tone(true); }
-  document.getElementById('result').innerHTML = `<div class="card center"><div>أجبتَ صحيحًا من المحاولة الأولى عن</div><div class="big">${r.correct} / ${r.total}</div>
-  ${pass ? '<div class="fb ok">🎉 أحسنت! أتقنتَ هذا المسار (المحكّ: '+A.pass+' من '+r.total+'). حصلتَ على لؤلؤة، وأنت جاهز لمهمة مخطّط الجزيرة.</div><a class="btn coral" href="'+A.next+'">إلى مخطّط الجزيرة ⬅</a>'
-   : '<div class="fb hint">💪 اقتربتَ! تحتاج '+A.pass+' إجابات صحيحة من المحاولة الأولى. راجع الأسئلة: '+miss.join('، ')+' ثم أعد النشاط والتحدّي.</div><div class="row" style="justify-content:center"><a class="btn alt" href="'+A.review+'">🔁 راجع نشاط المسار</a><button class="btn" onclick="location.reload()">أعد التحدّي</button></div>'}
+  document.getElementById('result').innerHTML = `<div class="card center"><div>${r.correct ? 'أجبتَ إجابةً صحيحة من المحاولة الأولى ✔' : 'لم تكن إجابتُك الأولى صحيحة'}</div>
+  ${pass ? '<div class="fb ok">🎉 أحسنت! أتقنتَ هذا المسار. حصلتَ على لؤلؤة، وأنت جاهز لمهمة مخطّط الجزيرة.</div><a class="btn coral" href="'+A.next+'">إلى مخطّط الجزيرة ⬅</a>'
+   : '<div class="fb hint">💪 اقتربتَ! اقرأ التغذية الراجعة، ثم راجع نشاط المسار وأعد التحدّي.</div><div class="row" style="justify-content:center"><a class="btn alt" href="'+A.review+'">🔁 راجع نشاط المسار</a><button class="btn" onclick="location.reload()">أعد التحدّي</button></div>'}
   <p class="muted">نقاط القوة: الأسئلة ${r.answers.map((a,i)=>a.ok?i+1:null).filter(Boolean).join('، ')||'—'}</p></div>`; }});
 </script></body></html>
