@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو الدرس – اليابسة والماء</title><link rel="stylesheet" href="../assets/css/theme.css">
+<style>video{width:100%;border-radius:18px;background:#0b4f6c;box-shadow:0 10px 30px rgba(11,79,108,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.chips button{border:2px solid #cfe6ec;background:#fff;border-radius:20px;padding:.35rem .8rem;font:700 1rem Tajawal,sans-serif;cursor:pointer;color:#0b4f6c}
+.chips button:hover{background:#e9f8fb}</style></head>
+<body><main>
+<span class="badge" style="background:#ee7b5f;color:#fff;padding:.3rem .8rem;border-radius:20px;font-weight:800">🎬 التهيئة</span>
+<h1>فيديو الدرس: دانة تعرّفك باليابسة والماء</h1>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>شاهد الفيديو مع دانة، ولاحظ: <b>ما شكلُ الأرض؟</b> و<b>ما نوعُ الماء؟</b> — هذان السؤالان سيساعدانك لتصبح «مخطّط الجزيرة».</div></div>
+<video id="v" src="lesson_video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<div class="card"><h2>⏱️ انتقل إلى جزء من الفيديو</h2><div class="chips">
+<button data-t="7">🌍 اليابسة والماء</button><button data-t="15.5">🏔️ الجبل</button><button data-t="23.5">⛰️ التلال</button><button data-t="31.5">🌾 السهل</button><button data-t="39.5">🏞️ الوادي</button>
+<button data-t="47.5">🏝️ الجزيرة والقارّة</button><button data-t="56">🗺️ ألوان الخريطة</button><button data-t="65">💧 الماء العذب</button><button data-t="73.5">🌊 المحيط</button><button data-t="82">🦪 سرّ البحرين</button><button data-t="91">🌴 مهمّتك</button></div>
+<h2>🤔 فكّر بعد المشاهدة</h2><ol><li>ما الفرقُ بين الجبلِ والتلّ؟</li><li>لماذا لا نشربُ ماءَ المحيط؟</li><li>أيُّ مكانٍ في الجزيرة تراه مناسبًا للزراعة؟ ولماذا؟</li></ol>
+<div class="row"><a class="btn" href="../diagnostic/index.html">🧭 ابدأ محطة البوصلة</a><a class="btn alt" href="../index.html">🏠 بوابة الرحلة</a></div></div>
+<p class="muted center">الفيديو من إنتاج الطالب لهذا المشروع: مشاهد مُولَّدة برمجيًّا من نموذج الجزيرة ثلاثي الأبعاد (three.js) مع تعليق نصي عربي.</p>
+</main><script type="module">import {header} from '../assets/js/common.js'; header('فيديو الدرس');
+const v=document.getElementById('v');document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play();});</script></body></html>
