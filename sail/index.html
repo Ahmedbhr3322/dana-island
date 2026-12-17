@@ -1,0 +1,117 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار الشراع – رحلة فوق جزيرة دانة (VR)</title><link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+#stage{position:relative;height:62vh;min-height:360px;border-radius:18px;overflow:hidden;background:linear-gradient(#bfe6f0,#e8f6f9)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:.4rem;flex-wrap:wrap;pointer-events:none}
+#hud>*{pointer-events:auto}
+.chip{background:rgba(255,255,255,.92);border-radius:20px;padding:.3rem .8rem;font-weight:700;font-size:.9rem;border:0;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--rock);color:#fff}
+#VRButton{font-family:Tajawal!important}
+.mission{border-right:6px solid var(--sail)}
+.bars{display:flex;gap:1.5rem;align-items:flex-end;height:150px;margin:.6rem 0}
+.bars div{width:70px;background:var(--rock);border-radius:8px 8px 0 0;color:#fff;text-align:center;font-weight:800}
+.venn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.venn div{background:#eef8fa;border-radius:12px;padding:.5rem;min-height:60px}
+</style>
+<script type="importmap">{"imports":{"three":"../lib/three.module.min.js","three/addons/":"../lib/jsm/"}}</script></head>
+<body><main>
+<span class="tag t-sail">المسار الثاني – المستوى المتوسط</span>
+<h1>⛵ مسار الشراع: رحلةٌ فوق جزيرة دانة</h1>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>ارفع الشراع! حرّك الجزيرة بإصبعك لتراها من كل الجهات (360°)، أو اضغط <b>«دخول الواقع الافتراضي VR»</b> إن كان معك نظّارة. نفّذ <b>المهمات الخمس</b> بالترتيب، واضغط على العلامات فوق الجزيرة.</div>
+<button class="say" data-say="ارفع الشراع. حرك الجزيرة بإصبعك لتراها من كل الجهات. نفذ المهمات الخمس بالترتيب واضغط على العلامات فوق الجزيرة.">🔊</button></div>
+<div id="stage"><div id="hud"><button class="chip" id="mapmode">🗺️ وضع الخريطة</button><button class="chip" id="spin">🔄 دوران</button><span class="chip" id="loading">⏳ تحميل الجزيرة…</span></div></div>
+<div class="card mission" id="panel"></div>
+<div class="card"><h2>🟢 شكل ڤن: ماذا وجدتُ؟</h2><div class="venn"><div><b>الجبل</b><br><span id="v1">…</span></div><div><b>تشابه</b><br><span id="v2">…</span></div><div><b>التل</b><br><span id="v3">…</span></div></div></div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/GLTFLoader.js';
+import {VRButton} from 'three/addons/VRButton.js';
+import {header, bindSay, speak, tone, esc} from '../assets/js/common.js';
+header('مسار الشراع'); bindSay();
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.xr.enabled = true; stage.appendChild(renderer.domElement);
+const vrb = VRButton.createButton(renderer); vrb.style.fontFamily='Tajawal'; stage.appendChild(vrb);
+vrb.addEventListener('click',()=>{}); new MutationObserver(()=>{ if(/VR NOT SUPPORTED|WEBXR NOT AVAILABLE/i.test(vrb.textContent)) vrb.textContent='VR غير مدعوم في هذا الجهاز — استخدم الاستكشاف 360°'; else if(/ENTER VR/i.test(vrb.textContent)) vrb.textContent='🥽 دخول الواقع الافتراضي VR'; else if(/EXIT VR/i.test(vrb.textContent)) vrb.textContent='خروج من VR'; }).observe(vrb,{childList:true,characterData:true,subtree:true});
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.01, 50); camera.position.set(0.55, 0.55, 0.75);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x88aabb, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(1,2,1); scene.add(sun);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.6;
+controls.minDistance = .35; controls.maxDistance = 2.2; controls.maxPolarAngle = Math.PI*0.47;
+const world = new THREE.Group(); scene.add(world);
+renderer.xr.addEventListener('sessionstart',()=>{ world.position.set(0,1.0,-0.9); world.scale.setScalar(1.6); });
+renderer.xr.addEventListener('sessionend',()=>{ world.position.set(0,0,0); world.scale.setScalar(1); });
+function resize(){ const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+// ---- labels (sprites) ----
+function label(text, color='#0B4F6C'){ const c=document.createElement('canvas'); c.width=256; c.height=96; const g=c.getContext('2d');
+ g.fillStyle='rgba(255,255,255,.95)'; g.strokeStyle=color; g.lineWidth=6; g.beginPath(); g.roundRect(6,6,244,72,30); g.fill(); g.stroke();
+ g.beginPath(); g.moveTo(118,78); g.lineTo(128,94); g.lineTo(138,78); g.fill(); g.font='bold 40px Tajawal, sans-serif'; g.fillStyle=color; g.textAlign='center'; g.textBaseline='middle'; g.direction='rtl'; g.fillText(text,128,44);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false})); s.scale.set(.16,.06,1); s.renderOrder=10; return s; }
+const LBL = {mountain_top:'🏔️ ١', hills:'⛰️ ٢', plain:'🌾 ٣', valley:'🏞️ ٤', islet:'🏝️ ٥', ocean:'⛵ ٦', river:'🌴 ٧'};
+const sprites = {};
+let terrain, origColors, H;
+const loader = new GLTFLoader();
+const [gltf, hs] = await Promise.all([loader.loadAsync('../models/island.glb'), fetch('../models/island_hotspots.json').then(r=>r.json())]);
+H = hs; world.add(gltf.scene); document.getElementById('loading').remove();
+gltf.scene.traverse(o=>{ if(o.isMesh){ terrain=o; o.material.vertexColors=true; o.material.metalness=0; o.material.roughness=0.85; origColors=o.geometry.attributes.color.array.slice(); }});
+for (const [k,t] of Object.entries(LBL)) { const s=label(t); const p=H[k]; s.position.set(p[0], p[1]+0.06, p[2]); s.userData.key=k; s.visible=false; world.add(s); sprites[k]=s; }
+// ---- map mode: brown = mountains/high land, green = flat land, blue = water ----
+let mapOn=false;
+document.getElementById('mapmode').onclick = e => { mapOn=!mapOn; e.target.classList.toggle('on',mapOn);
+ const col=terrain.geometry.attributes.color, pos=terrain.geometry.attributes.position, n=col.count, a=col.array, norm=col.normalized, f=norm?255:1;
+ for(let i=0;i<n;i++){ const r=origColors[i*4]??origColors[i*3], isRGBA=(origColors.length===n*4), st=isRGBA?4:3;
+   const R=origColors[i*st]/f,G=origColors[i*st+1]/f,B=origColors[i*st+2]/f;
+   let c=[R,G,B];
+   const prop=(Math.abs(R*255-60)<6&&Math.abs(G*255-140)<6)||(Math.abs(R*255-120)<6&&Math.abs(G*255-85)<6)||(Math.abs(R*255-150)<6&&Math.abs(G*255-90)<6);
+   if(mapOn && !prop && !(B>R && B>G) && !(R>0.95&&G>0.95&&B>0.9&&pos.getY(i)<0.05)){ const y=pos.getY(i); c = y>0.07 ? [0.55,0.36,0.22] : (y>0.035 ? [0.72,0.52,0.32] : [0.42,0.70,0.30]); }
+   a[i*st]=c[0]*f; a[i*st+1]=c[1]*f; a[i*st+2]=c[2]*f; }
+ col.needsUpdate=true; if(mapOn){ speak('هذا وضع الخريطة. البني يبين الجبال، والأخضر يبين الأرض المستوية، والأزرق يبين الماء.'); missionEvent('map'); } };
+document.getElementById('spin').onclick = e => { controls.autoRotate=!controls.autoRotate; };
+// ---- picking ----
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8) return;
+ const r=renderer.domElement.getBoundingClientRect(); ptr.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ptr,camera);
+ const hit=ray.intersectObjects(Object.values(sprites).filter(s=>s.visible))[0]; if(hit){ tone(true); flyTo(hit.object.userData.key); missionEvent(hit.object.userData.key); } });
+let fly=null; function flyTo(k){ const p=new THREE.Vector3(...H[k]); fly={t:0, from:controls.target.clone(), to:p}; controls.autoRotate=false; }
+renderer.setAnimationLoop(()=>{ if(fly){ fly.t=Math.min(1,fly.t+.04); controls.target.lerpVectors(fly.from,fly.to,fly.t); if(fly.t>=1) fly=null; } controls.update(); renderer.render(scene,camera); });
+// ---- missions (guided inquiry) ----
+const panel=document.getElementById('panel');
+const M = [
+ {title:'المهمة ١: قارِن الجبلَ بالتلّ', need:['mountain_top','hills'], show:['mountain_top','hills'],
+  how:'اضغط العلامة 🏔️ ١ (الجبل)، ثم العلامة ⛰️ ٢ (التلال).',
+  after:()=>{ const m=H.mountain_top[1], h=H.hills[1]; return `<div class="bars"><div style="height:${Math.round(m/m*140)}px">الجبل</div><div style="height:${Math.round(h/m*140)}px;background:#7DBB4E">التل</div></div><p>الجبلُ أعلى من التلّ بنحو <b>${Math.round(m/h)}</b> مرات في نموذجنا!</p>`; },
+  q:'أيُّ جملةٍ تقارنُ بينهما مقارنةً صحيحة؟', opts:['كلاهما مرتفع، لكنّ الجبلَ أعلى وجوانبُه شديدةُ الانحدار','كلاهما منخفض','التلُّ أعلى من الجبل'], a:0,
+  fb:['مقارنة دقيقة: تشابهٌ في الارتفاع، واختلافٌ في مقداره وشدّة الانحدار.','انظر إلى عمودَي الارتفاع مرّةً أخرى.','قارن طولَ العمودين.'], venn:['أعلى، قمّتُه حادّة، جوانبُه شديدةُ الانحدار','كلاهما منطقةٌ مرتفعةٌ من اليابسة','أقلُّ ارتفاعًا، قمّتُه مستديرة']},
+ {title:'المهمة ٢: قارِن السهلَ بالوادي', need:['plain','valley'], show:['plain','valley'], how:'اضغط 🌾 ٣ (السهل)، ثم 🏞️ ٤ (الوادي). لاحظ موقعَ كلٍّ منهما.',
+  q:'ما الصحيح؟', opts:['السهلُ منبسطٌ واسع، والوادي منخفضٌ بين جبلين','الوادي فوق قمّة الجبل','السهلُ أعلى مكانٍ في الجزيرة'], a:0,
+  fb:['أحسنت الملاحظة!','الوادي يقعُ بين الجبال لا فوقها.','أعلى مكانٍ هو قمّةُ الجبل.']},
+ {title:'المهمة ٣: اقرأ الخريطة', need:['map'], show:[], how:'اضغط زرّ «🗺️ وضع الخريطة» أعلى الجزيرة، ولاحظ كيف تغيّرت الألوان.',
+  q:'في وضع الخريطة، ماذا يبيّن اللونُ البنّي؟', opts:['الماء','الجبال والأرض المرتفعة','الأرض المستوية'], a:1,
+  fb:['الماءُ لونُه أزرق.','صحيح: البنّيّ يبيّن الجبال.','الأخضرُ يبيّن الأرضَ المستوية.']},
+ {title:'المهمة ٤: جزيرة أم قارّة؟', need:['islet'], show:['islet'], how:'ابحث عن 🏝️ ٥ واضغطها. هل يحيطُ بها الماءُ من كلّ الجهات؟',
+  after:()=>`<img src="../assets/img/globe.svg" alt="كرة أرضية تبين قارة وجزيرة" style="max-width:260px;border-radius:14px"><p>القارّةُ جزءٌ <b>كبيرٌ جدًّا</b> من اليابسة، أمّا الجزيرةُ فجزءٌ صغيرٌ يحيطُ به الماء.</p>`,
+  q:'لماذا نسمّي 🏝️ ٥ جزيرة؟', opts:['لأنّها كبيرةٌ جدًّا','لأنّ الماءَ يحيطُ بها من جميعِ الجهات','لأنّ فيها جبلًا عاليًا'], a:1,
+  fb:['الجزيرةُ صغيرة، والكبيرُ جدًّا هو القارّة.','تمامًا! وجزيرةُ دانة كلُّها جزيرةٌ أيضًا، مثل البحرين.','الجبلُ ليس شرطًا.']},
+ {title:'المهمة ٥: الماءُ والحياة', need:['ocean','river'], show:['ocean','river'], how:'اضغط ⛵ ٦ (السفينة)، ثم 🌴 ٧ (النخيل قرب النهر).',
+  q:'لماذا ينمو النخيلُ أخضرَ قربَ النهر، والسفينةُ في المحيط؟', opts:['لأنّ النباتَ يحتاجُ الماءَ العذب، والسفنُ تُبحرُ في المحيط لتنقلَ الناسَ والبضائع','لأنّ النخيلَ يحبُّ الماءَ المالح','لأنّ السفنَ تشربُ ماءَ النهر'], a:0,
+  fb:['ربطٌ رائعٌ بين الماءِ وحياةِ المخلوقات واستخدامات الإنسان.','النباتاتُ تحتاجُ إلى الماءِ العذب.','السفنُ لا تشرب! هي تُبحرُ في المحيط.']}
+];
+let mi=0, got=new Set();
+function render(){ const m=M[mi]; got=new Set(); Object.values(sprites).forEach(s=>s.visible=false); m.show.forEach(k=>sprites[k].visible=true);
+ panel.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${m.title}</h2><span class="muted">${mi+1} / ${M.length}</span></div><p>🧭 ${m.how}</p><div id="after"></div><div id="qq"></div>`; speak(m.title+'. '+m.how); }
+function missionEvent(k){ const m=M[mi]; if(!m||!m.need.includes(k)) return; got.add(k);
+ if(m.need.every(x=>got.has(x)) && !panel.querySelector('.qopt')){ if(m.after) panel.querySelector('#after').innerHTML=m.after();
+  panel.querySelector('#qq').innerHTML=`<b>${m.q}</b><div class="qopts">${m.opts.map((o,i)=>`<button class="qopt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fbz"></div>`;
+  panel.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, fbz=panel.querySelector('.fbz');
+   if(i===m.a){ tone(true); b.classList.add('right'); fbz.innerHTML=`<div class="fb ok">✔ ${m.fb[i]}</div><button class="btn turq" id="nx">${mi<M.length-1?'المهمة التالية ⬅':'أنهيتُ الرحلة ⬅'}</button>`; speak(m.fb[i]);
+     if(m.venn){ ['v1','v2','v3'].forEach((id,j)=>document.getElementById(id).textContent=m.venn[j]); }
+     document.getElementById('nx').onclick=()=>{ mi++; if(mi<M.length) render(); else finish(); }; }
+   else { tone(false); b.classList.add('wrong'); fbz.innerHTML=`<div class="fb no">✘ ${m.fb[i]}</div>`; } }); } }
+function finish(){ Object.values(sprites).forEach(s=>s.visible=true); controls.autoRotate=true;
+ panel.innerHTML=`<div class="center"><div class="big">⛵ وصلتَ إلى الميناء!</div><p>قارنتَ بين أشكال اليابسة، وقرأتَ الخريطة، وربطتَ بين الماء والحياة.</p><a class="btn turq" href="quiz.html">تحدّي الشراع (التقييم) ⬅</a></div>`; }
+render();
+</script></body></html>

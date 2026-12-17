@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار الشاطئ – صناديق دانة</title><link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+.cardimg{background:#fff;border:3px solid #e3d3b0;border-radius:16px;padding:6px;cursor:pointer;text-align:center;transition:.2s}
+.cardimg img{width:100%;border-radius:12px;display:block}
+.cardimg.sel,.word.sel{border-color:var(--sea);box-shadow:0 0 0 4px rgba(31,164,169,.35)}
+.cardimg.done,.word.done{border-color:#3aa655;opacity:.75;cursor:default}
+.word{background:#fff7ec;border:3px solid var(--shore);border-radius:14px;padding:.6rem;font-weight:800;font-size:1.2rem;text-align:center;cursor:pointer}
+.jar{flex:1;min-width:150px;border-radius:0 0 40px 40px;border:4px solid #9cc;min-height:150px;padding:.5rem;text-align:center;background:linear-gradient(#ffffff00 30%,#cdeefa)}
+.jar.salt{background:linear-gradient(#ffffff00 30%,#9fd0e6);border-color:#2E9CCA}
+.jar h3{margin:.2rem 0}.item{display:inline-block;width:110px;margin:4px;background:#fff;border:3px solid #e3d3b0;border-radius:12px;padding:4px;cursor:pointer;font-weight:700;font-size:.9rem}
+.item img{width:100%;border-radius:8px}.item.sel{border-color:var(--sea)}
+.level{display:none}.level.on{display:block}
+.steps{display:flex;gap:.4rem;margin:.6rem 0}.steps span{flex:1;height:10px;border-radius:6px;background:#e5dccb}.steps span.on{background:var(--shore)}
+svg.earth path{cursor:pointer;stroke:#fff;stroke-width:4}
+</style></head>
+<body><main>
+<span class="tag t-shore">المسار الأول – المستوى المنخفض</span>
+<h1>🐚 مسار الشاطئ: صناديقُ دانة</h1>
+<div class="steps"><span class="on"></span><span></span><span></span></div>
+
+<section class="level on" id="L1">
+ <div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div><b>الصندوق الأول: أشكال اليابسة.</b> اضغط على صورة، ثم اضغط على اسمها. شاهد أولًا كيف أفعل أنا! 👀</div>
+ <button class="say" data-say="الصندوق الأول. اضغط على صورة ثم اضغط على اسمها. شاهد أولا كيف أفعل أنا.">🔊</button></div>
+ <div class="row"><button class="btn alt" id="demo">👀 شاهِد دانة</button><button class="btn alt" id="hint1">💡 تلميح</button></div>
+ <div class="grid" id="pics" style="margin-top:.8rem"></div>
+ <div class="grid" id="words" style="margin-top:.8rem"></div>
+ <div id="fb1"></div>
+</section>
+
+<section class="level" id="L2">
+ <div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div><b>الصندوق الثاني: جرّتا الماء.</b> اضغط على الصورة، ثم اضغط على الجرّة المناسبة: ماء <b>عذب</b> (غير مالح) أم ماء <b>مالح</b>؟</div>
+ <button class="say" data-say="الصندوق الثاني. اضغط على الصورة ثم على الجرة المناسبة. ماء عذب أم ماء مالح؟">🔊</button></div>
+ <div id="items" class="center"></div>
+ <div class="row" style="align-items:stretch;margin-top:.6rem">
+  <div class="jar" id="fresh"><h3>🫙 جرّة الماء العذب</h3><div class="in"></div></div>
+  <div class="jar salt" id="salt"><h3>🌊 جرّة الماء المالح</h3><div class="in"></div></div>
+ </div><div id="fb2"></div>
+</section>
+
+<section class="level" id="L3">
+ <div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div><b>الصندوق الثالث: لوحة الأرض.</b> قسّمنا سطح الأرض إلى <b>4 أجزاء</b>. لوِّن باللون الأزرق الأجزاءَ التي يغطّيها الماء، ثم اضغط «تحقّق».</div>
+ <button class="say" data-say="الصندوق الثالث. قسمنا سطح الأرض إلى أربعة أجزاء. لون باللون الأزرق الأجزاء التي يغطيها الماء ثم اضغط تحقق.">🔊</button></div>
+ <div class="center"><svg class="earth" viewBox="-110 -110 220 220" width="240" height="240" aria-label="دائرة مقسمة إلى أربعة أجزاء">
+  <path d="M0 0 L0 -100 A100 100 0 0 1 100 0Z"/><path d="M0 0 L100 0 A100 100 0 0 1 0 100Z"/><path d="M0 0 L0 100 A100 100 0 0 1 -100 0Z"/><path d="M0 0 L-100 0 A100 100 0 0 1 0 -100Z"/></svg>
+ <div class="row" style="justify-content:center"><button class="btn" id="check3">تحقّق ✔</button></div></div><div id="fb3"></div>
+</section>
+
+<section class="level" id="END"><div class="card center"><div class="big">🦪 لؤلؤة جديدة!</div>
+ <p>أنهيتَ صناديق الشاطئ الثلاثة. الآن أرِني ما تعلّمت في <b>تحدّي الشاطئ</b>.</p>
+ <a class="btn sand" href="quiz.html">تحدّي الشاطئ (التقييم) ⬅</a></div></section>
+</main>
+<script type="module">
+import {header, bindSay, speak, tone, addPearl} from '../assets/js/common.js';
+header('مسار الشاطئ'); bindSay();
+const $ = s => document.querySelector(s);
+const steps = document.querySelectorAll('.steps span');
+function go(id, n){ document.querySelectorAll('.level').forEach(l=>l.classList.remove('on')); $(id).classList.add('on'); if(n!==undefined) steps.forEach((s,i)=>s.classList.toggle('on', i<=n)); scrollTo(0,0); }
+// ----- L1 matching -----
+const LF = [{k:'mountain',n:'جبل',d:'الجبلُ منطقةٌ مرتفعةٌ من اليابسة، قمّتُه حادّة وجوانبُه شديدةُ الانحدار.'},
+ {k:'hills',n:'تلال',d:'التلالُ مناطقُ مرتفعة، لكنها أقلُّ ارتفاعًا من الجبال.'},
+ {k:'plain',n:'سهل',d:'السهلُ منطقةٌ منبسطةٌ وواسعة، قد تمتدُّ عدّةَ كيلومترات.'},
+ {k:'valley',n:'وادٍ',d:'الوادي أرضٌ منخفضةٌ بين الجبالِ والتلال.'}];
+const mix = a => a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+$('#pics').innerHTML = mix(LF).map(x=>`<div class="cardimg" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}.svg" alt="صورة شكل من أشكال اليابسة"></div>`).join('');
+$('#words').innerHTML = mix(LF).map(x=>`<div class="word" data-k="${x.k}" role="button" tabindex="0">${x.n}</div>`).join('');
+let selPic=null, matched=0, miss1=0;
+function match(k){ const x=LF.find(l=>l.k===k);
+  document.querySelector(`.cardimg[data-k="${k}"]`).classList.add('done'); document.querySelector(`.word[data-k="${k}"]`).classList.add('done');
+  matched++; tone(true); $('#fb1').innerHTML=`<div class="fb ok">✔ ${x.n}: ${x.d}</div>`; speak(x.n+'. '+x.d);
+  if(matched===LF.length) setTimeout(()=>{ $('#fb1').innerHTML+=`<div class="row"><button class="btn sand" id="to2">إلى الصندوق الثاني ⬅</button></div>`; $('#to2').onclick=()=>go('#L2',1); }, 600); }
+document.querySelectorAll('.cardimg').forEach(c=>c.onclick=()=>{ if(c.classList.contains('done'))return; document.querySelectorAll('.cardimg').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); selPic=c.dataset.k; });
+document.querySelectorAll('.word').forEach(w=>w.onclick=()=>{ if(w.classList.contains('done')||!selPic)return;
+  if(w.dataset.k===selPic){ match(selPic); selPic=null; }
+  else { miss1++; tone(false); const x=LF.find(l=>l.k===selPic); $('#fb1').innerHTML=`<div class="fb no">✘ ليس «${w.textContent}». انظر جيدًا: هل الأرضُ في الصورة مرتفعة أم منخفضة أم منبسطة؟</div>`; } });
+$('#demo').onclick=()=>{ const k=LF.find(l=>!document.querySelector(`.cardimg[data-k="${l.k}"]`).classList.contains('done')); if(!k)return;
+  const c=document.querySelector(`.cardimg[data-k="${k.k}"]`); c.classList.add('sel'); speak('أنظر إلى الصورة. هل هي مرتفعة أم منخفضة؟ إنها '+k.n);
+  setTimeout(()=>{ document.querySelector(`.word[data-k="${k.k}"]`).classList.add('sel'); setTimeout(()=>{ c.classList.remove('sel'); document.querySelector(`.word[data-k="${k.k}"]`).classList.remove('sel'); match(k.k); },700); },900); };
+$('#hint1').onclick=()=>{ const t='تذكّر: الجبل عالٍ جدًّا وقمّتُه حادّة، والتلالُ أقلُّ ارتفاعًا، والسهلُ منبسط، والوادي منخفضٌ بين الجبال.'; $('#fb1').innerHTML=`<div class="fb hint">💡 ${t}</div>`; speak(t); };
+// ----- L2 sorting -----
+const W = [{k:'river',n:'نهر',t:'fresh'},{k:'lake',n:'بحيرة',t:'fresh'},{k:'stream',n:'جدول',t:'fresh'},{k:'rain',n:'ماء المطر',t:'fresh'},{k:'ocean',n:'محيط',t:'salt'},{k:'dolphin',n:'بيت الدلفين',t:'salt'}];
+$('#items').innerHTML = mix(W).map(x=>`<div class="item" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}.svg" alt="${x.n}">${x.n}</div>`).join('');
+let selW=null, sorted=0;
+document.querySelectorAll('.item').forEach(it=>it.onclick=()=>{ document.querySelectorAll('.item').forEach(x=>x.classList.remove('sel')); it.classList.add('sel'); selW=it; });
+['fresh','salt'].forEach(j=>$('#'+j).onclick=()=>{ if(!selW)return; const x=W.find(w=>w.k===selW.dataset.k);
+  if(x.t===j){ tone(true); $('#'+j+' .in').appendChild(selW); selW.classList.remove('sel'); selW.onclick=null; selW=null; sorted++;
+    const why = j==='fresh' ? `${x.n}: ماؤه عذب، أي غير مالح. نجد الماء العذب في الأنهار والبحيرات والجداول.` : `${x.n}: ماؤه مالح. المحيط تجمّع كبير وعميق من الماء المالح.`;
+    $('#fb2').innerHTML=`<div class="fb ok">✔ ${why}</div>`; speak(why);
+    if(sorted===W.length){ $('#fb2').innerHTML+=`<div class="row"><button class="btn sand" id="to3">إلى الصندوق الثالث ⬅</button></div>`; $('#to3').onclick=()=>go('#L3',2); } }
+  else { tone(false); const why = j==='fresh' ? 'فكّر: هل هذا الماء مالح؟ ماء المحيط والبحر مالح لا يصلح للشرب.' : 'فكّر: هل هذا الماء مالح؟ الأنهار والبحيرات والجداول والمطر ماؤها عذب.'; $('#fb2').innerHTML=`<div class="fb no">✘ ${why}</div>`; } });
+// ----- L3 earth quarters -----
+const parts=[...document.querySelectorAll('svg.earth path')]; parts.forEach(p=>{p.setAttribute('fill','#7DBB4E'); p.onclick=()=>{ p.dataset.on = p.dataset.on? '' : '1'; p.setAttribute('fill', p.dataset.on? '#2E9CCA':'#7DBB4E'); };});
+$('#check3').onclick=()=>{ const n=parts.filter(p=>p.dataset.on).length;
+  if(n===3){ tone(true); const t='أحسنت! الماء يغطّي ثلاثة أجزاء من أربعة من سطح الأرض، ومعظم هذا الماء في المحيطات، وماؤها مالح.'; $('#fb3').innerHTML=`<div class="fb ok">✔ ${t}</div>`; speak(t); addPearl('shore');
+    setTimeout(()=>go('#END',2),2500); }
+  else { tone(false); const t = n<3 ? 'الماءُ أكثرُ من ذلك! تذكّر صورة الأرض من الفضاء: أغلبُها أزرق.' : 'ليس كلّ سطح الأرض ماء؛ هناك يابسة نعيش عليها. لوِّن أقلّ.'; $('#fb3').innerHTML=`<div class="fb hint">💡 ${t}</div>`; speak(t); } };
+</script></body></html>

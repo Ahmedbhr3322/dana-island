@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخطّط جزيرة دانة – الواقع المعزز (WebAR)</title><link rel="stylesheet" href="../assets/css/theme.css"><link rel="stylesheet" href="../assets/css/ar.css">
+<script type="module" src="../lib/model-viewer.min.js"></script></head>
+<body><main>
+<span class="tag t-goal">واجهة الهدف التعليمي – نشاط WebAR</span>
+<h1>🗺️ مخطّطُ جزيرة دانة</h1>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>وصلنا إلى <b>جزيرةٍ مجهولة</b>، وأهلُ القرية يحتاجون إلى مساعدتك لتكون <b>مخطّطَ الجزيرة</b>! ضع الجزيرة في غرفتك بزرّ <b>«📱 ضع الجزيرة في غرفتك»</b>، وتجوّل حولها، ثم اتّخذ <b>3 قرارات</b>: أين نزرع؟ من أين نشرب؟ أين نبني الميناء؟ لكلّ قرار اختر <b>المكان</b> ثم <b>السبب العلمي</b>.</div>
+<button class="say" data-say="وصلنا إلى جزيرة مجهولة. أهل القرية يحتاجون مساعدتك لتكون مخطط الجزيرة. ضع الجزيرة في غرفتك وتجول حولها ثم اتخذ ثلاثة قرارات. أين نزرع؟ من أين نشرب؟ أين نبني الميناء؟ لكل قرار اختر المكان ثم السبب العلمي.">🔊</button></div>
+<model-viewer id="mv" src="../models/island.glb" alt="جزيرة ثلاثية الأبعاد فيها جبل ووادٍ وتلال وسهل وبحيرة ونهر وساحل على المحيط" camera-controls touch-action="pan-y"
+ ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-orbit="20deg 52deg 2.3m" camera-target="0.16m 0m 0.02m" shadow-intensity="1" exposure="1.05">
+ <button slot="ar-button" class="arbtn">📱 ضع الجزيرة في غرفتك (AR)</button>
+ <div class="ov" id="ov"></div>
+</model-viewer>
+<div class="card"><h2>📋 لوحة قرارات المخطّط</h2><table><tr><th>المهمة</th><th>المكان الذي اخترتَه</th><th>سببك العلمي</th><th>التقييم</th></tr><tbody id="log"></tbody></table></div>
+<div class="card" id="share" hidden><h2>🤝 فكّر – زاوِج – شارِك</h2><p>اعرض خطّتك على زميلك: هل يوافقك على أماكنك وأسبابك؟ ثم شاركوا خطّتكم مع الصف. بعدها انتقل إلى <b>مهمة القرار الأخير</b> على جزيرةٍ جديدة.</p>
+<a class="btn coral" href="quiz.html">مهمة القرار الأخير (تقييم الهدف) ⬅</a></div>
+<p class="muted">💡 الواقع المعزز: Chrome على أندرويد (ARCore) يُظهر العلامات داخل الغرفة؛ وعلى iPhone/iPad تُعرض الجزيرة في AR Quick Look للمشاهدة، وتُتّخذ القرارات في وضع النموذج. إن لم يظهر الزرّ، أكمل بتدوير النموذج بإصبعك.</p>
+</main>
+<script type="module">
+import {header, bindSay, speak, tone, esc, addPearl} from '../assets/js/common.js';
+header('مخطّط الجزيرة'); bindSay();
+const SITES = {mountain_top:'🏔️ قمّة الجبل', valley:'🏞️ الوادي', plain:'🌾 السهل', hills:'⛰️ التلال', lake:'💧 البحيرة', river:'〰️ النهر', coast:'🏖️ ساحل المحيط'};
+const MS = [
+ {id:'farm', icon:'🌴', title:'القرار ١: أين نزرع بستانَ النخيل؟', good:['plain','valley'],
+  reasons:[{t:'لأنّ أرضَه منبسطةٌ أو منخفضة، وقريبةٌ من الماءِ العذبِ لسقي النخيل',ok:1},{t:'لأنّه أعلى مكانٍ تصلُ إليه الشمس',ok:0},{t:'لأنّ ماءَ المحيطِ قريبٌ منه وكثير',ok:0}],
+  why:{mountain_top:'قمّةُ الجبلِ شديدةُ الانحدار وبعيدةٌ عن الماء، فيصعبُ الزرعُ والسقيُ فيها.',hills:'التلالُ مرتفعةٌ ومنحدرة، والماءُ العذبُ بعيدٌ عنها.',lake:'البحيرةُ ماء، والنخيلُ يُزرعُ على اليابسة.',river:'النهرُ ماءٌ نسقي منه، لكنّنا نزرعُ على أرضٍ بجانبه.',coast:'ساحلُ المحيطِ قريبٌ من الماءِ المالح الذي لا يصلحُ لسقي النخيل.'}},
+ {id:'drink', icon:'🚰', title:'القرار ٢: من أين يحصلُ أهلُ القريةِ على ماءِ الشرب؟', good:['lake','river'],
+  reasons:[{t:'لأنّ ماءَها عذبٌ غيرُ مالح، ويمكنُ تنقيتُه للشرب',ok:1},{t:'لأنّه أكبرُ مكانٍ فيه ماء',ok:0},{t:'لأنّه أعلى مكانٍ في الجزيرة',ok:0}],
+  why:{coast:'ماءُ المحيطِ مالحٌ لا يصلحُ للشرب، مع أنّه كثير.',mountain_top:'لا يوجدُ ماءٌ نشربُه على القمّة.',hills:'لا يوجدُ تجمّعٌ للماءِ في التلال.',plain:'السهلُ أرضٌ للزراعة، وليس مصدرًا للماء.',valley:'الوادي أرضٌ منخفضة؛ مصدرُ الماءِ فيه هو النهر.'}},
+ {id:'port', icon:'⚓', title:'القرار ٣: أين نبني الميناءَ لاستقبالِ سفنِ البضائع؟', good:['coast'],
+  reasons:[{t:'لأنّ السفنَ الكبيرةَ تُبحرُ في المحيطِ الواسع وتنقلُ الناسَ والبضائعَ بين البلدان',ok:1},{t:'لأنّ ماءَه عذبٌ صالحٌ للشرب',ok:0},{t:'لأنّه مكانٌ مرتفعٌ ترى منه السفن',ok:0}],
+  why:{lake:'البحيرةُ تحيطُ بها اليابسة، فلا تصلُ منها السفنُ إلى بلدٍ آخر.',river:'النهرُ ضيّقٌ وصغيرٌ على السفنِ الكبيرة.',mountain_top:'السفنُ لا تصعدُ الجبال!',hills:'التلالُ يابسةٌ مرتفعة.',plain:'السهلُ أرضٌ داخليةٌ بعيدةٌ عن ماءِ المحيط.',valley:'الوادي داخلَ الجزيرة بين الجبال.'}}
+];
+const mv=document.getElementById('mv'), ov=document.getElementById('ov'), H=await (await fetch('../models/island_hotspots.json')).json();
+let mi=0, site=null, reason=null, first=true; const results=[];
+for (const [k,t] of Object.entries(SITES)) { const b=document.createElement('button'); b.className='hs'; b.slot='hotspot-'+k; b.dataset.position=H[k].join(' '); b.dataset.normal='0 1 0'; b.textContent=t;
+ b.onclick=()=>{ if(mi>=MS.length) return; document.querySelectorAll('.hs').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); site=k; tone(true); draw(); }; mv.appendChild(b); }
+function draw(){ const m=MS[mi]; ov.innerHTML=`<h3>${m.icon} ${m.title}</h3>
+ <div>١) المكان: <b>${site?SITES[site]:'اضغط علامةً على الجزيرة'}</b></div>
+ <div>٢) السبب العلمي:</div><div class="reasons">${m.reasons.map((r,i)=>`<button class="reason ${reason===i?'sel':''}" data-i="${i}">${esc(r.t)}</button>`).join('')}</div>
+ <button class="btn coral" id="eval" ${site!==null&&reason!==null?'':'disabled'}>⚖️ قيِّم قراري</button><div id="fb"></div>`;
+ ov.querySelectorAll('.reason').forEach(b=>b.onclick=()=>{ reason=+b.dataset.i; draw(); });
+ ov.querySelector('#eval').onclick=evaluate; }
+function evaluate(){ const m=MS[mi], sOk=m.good.includes(site), rOk=!!m.reasons[reason].ok; const stars=(sOk?'⭐':'☆')+(rOk?'⭐':'☆');
+ let msg;
+ if(sOk&&rOk) msg=`<div class="fb ok">✔ قرارٌ موفّق! <span class="stars">${stars}</span><br>المكان مناسب، وسببُك علميٌّ صحيح.</div>`;
+ else if(sOk) msg=`<div class="fb hint">½ <span class="stars">${stars}</span> المكانُ مناسب، لكنّ السببَ ليس علميًّا. فكّر: ما خاصيّةُ هذا المكان (شكلُ الأرض أو نوعُ الماء) التي تجعلُه مناسبًا؟</div>`;
+ else msg=`<div class="fb no">✘ <span class="stars">${stars}</span> ${esc(m.why[site]||'هذا المكان لا يناسب هذا الاستخدام.')} جرّب مكانًا آخر.</div>`;
+ if(first){ results[mi]=sOk&&rOk; first=false; }
+ ov.querySelector('#fb').innerHTML=msg; speak(ov.querySelector('#fb').textContent);
+ if(sOk&&rOk){ tone(true);
+  document.getElementById('log').insertAdjacentHTML('beforeend',`<tr><td>${m.icon} ${m.title.split(':')[1]}</td><td>${SITES[site]}</td><td>${esc(m.reasons[reason].t)}</td><td>${results[mi]?'⭐⭐ من المحاولة الأولى':'⭐⭐ بعد المراجعة'}</td></tr>`);
+  const pin=document.createElement('button'); pin.className='hs pin'; pin.slot='hotspot-pin-'+m.id; const p=H[site]; pin.dataset.position=`${p[0]} ${p[1]+0.05} ${p[2]}`; pin.dataset.normal='0 1 0'; pin.textContent=m.icon; mv.appendChild(pin);
+  ov.querySelector('#fb').insertAdjacentHTML('beforeend',`<button class="btn" id="nx">${mi<MS.length-1?'القرار التالي ⬅':'عرض خطّتي ⬅'}</button>`);
+  ov.querySelector('#nx').onclick=()=>{ mi++; site=null; reason=null; first=true; document.querySelectorAll('.hs').forEach(x=>x.classList.remove('sel')); if(mi<MS.length) draw(); else done(); };
+ } else tone(false); }
+function done(){ const n=results.filter(Boolean).length; addPearl('planner');
+ ov.innerHTML=`<h3>🗺️ خطّةُ جزيرة دانة جاهزة!</h3><div>انظر إلى العلامات 🌴 🚰 ⚓ على الجزيرة. قراراتُك الصحيحة من المحاولة الأولى: <b>${n} من 3</b>.</div>`;
+ try{localStorage.setItem('dana_planner', JSON.stringify({firstTry:n}))}catch(e){}
+ document.getElementById('share').hidden=false; speak('خطة جزيرة دانة جاهزة. شاركها مع زميلك ثم انتقل إلى مهمة القرار الأخير.'); }
+draw();
+</script></body></html>

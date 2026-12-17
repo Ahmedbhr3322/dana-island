@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" font-family="Tajawal" font-weight="700">
+<rect width="480" height="320" rx="18" fill="#2E9CCA"/>
+<path d="M70 60 Q200 10 360 50 Q440 110 400 210 Q340 290 200 280 Q80 270 50 180 Q35 110 70 60Z" fill="#F2D49B"/>
+<path d="M90 75 Q200 35 345 65 Q415 115 380 200 Q330 265 205 262 Q95 250 72 175 Q62 115 90 75Z" fill="#7DBB4E"/>
+<path d="M110 80 L160 150 L60 150Z" fill="#8C5A3C" transform="translate(30 -10)"/><path d="M140 70 l-10 14 h20z" fill="#fff" transform="translate(0 0)"/>
+<ellipse cx="300" cy="110" rx="40" ry="22" fill="#5B8C3A"/><ellipse cx="340" cy="140" rx="30" ry="18" fill="#5B8C3A"/>
+<ellipse cx="160" cy="215" rx="42" ry="22" fill="#7CCFF2"/>
+<path d="M150 150 Q190 170 220 200 Q240 230 250 268" stroke="#7CCFF2" stroke-width="10" fill="none"/>
+<g fill="#3d6b2a"><circle cx="255" cy="200" r="8"/><circle cx="275" cy="215" r="8"/><circle cx="290" cy="195" r="8"/></g>
+<g font-size="22" fill="#fff" stroke="#0B4F6C" stroke-width="5" paint-order="stroke">
+<text x="138" y="64">أ</text><text x="265" y="235">ب</text><text x="150" y="222">ج</text><text x="310" y="108">د</text><text x="402" y="245">هـ</text></g>
+<g font-size="13" fill="#0B4F6C"><text x="120" y="40">أ: قمّة جبل</text><text x="255" y="255" >ب: سهل قرب النهر</text><text x="110" y="250">ج: بحيرة</text><text x="300" y="82">د: تلال</text><text x="380" y="270">هـ: ساحل المحيط</text></g>
+<path d="M430 280 l20 0 l-6 10 h-8z" fill="#c0392b"/><text x="20" y="305" font-size="14" fill="#fff">جزيرة النخلة</text>
+</svg>

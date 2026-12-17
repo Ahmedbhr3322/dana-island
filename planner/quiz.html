@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهمة القرار الأخير – تقييم الهدف</title><link rel="stylesheet" href="../assets/css/theme.css"></head>
+<body><main><span class="tag t-goal">تقييم الهدف التعليمي</span><h1>⚖️ مهمة القرار الأخير: جزيرة النخلة</h1>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>وصلتَ إلى <b>جزيرةٍ جديدة</b> لم ترها من قبل! قيِّم الأماكن، واختر <b>القرارَ الأفضلَ مع سببه</b> في 3 مواقف. <b>محكّ النجاح:</b> قراران صحيحان على الأقل من 3 من المحاولة الأولى.</div>
+<button class="say" data-say="وصلت إلى جزيرة جديدة. قيم الأماكن واختر القرار الأفضل مع سببه في ثلاثة مواقف.">🔊</button></div>
+<div id="quiz"></div><div id="result"></div></main>
+<script type="module">
+import {header, runQuiz, addPearl, tone} from '../assets/js/common.js';
+header('تقييم الهدف'); const F = await (await fetch('../data/final.json')).json();
+runQuiz(document.getElementById('quiz'), {mode:'formative', badge:F.title, questions:F.questions.map(q=>({...q, img:`../assets/img/${q.img}.svg`, alt:'خريطة جزيرة النخلة: أ قمة جبل، ب سهل قرب النهر، ج بحيرة، د تلال، هـ ساحل المحيط'})),
+ onFinish(r){ document.getElementById('quiz').innerHTML=''; const ok=r.correct>=F.pass;
+  try{localStorage.setItem('dana_final', JSON.stringify({correct:r.correct}))}catch(e){}
+  if(ok){ addPearl('final'); tone(true); }
+  document.getElementById('result').innerHTML = `<div class="card center"><div>قراراتُك الصحيحة من المحاولة الأولى</div><div class="big">${r.correct} / 3</div>
+  ${ok ? '<div class="fb ok">🏅 تحقّق الهدف! أنت الآن «مخطّطُ جزيرةٍ معتمد»: تستطيع أن تقيّم أشكالَ اليابسةِ والمسطّحاتِ المائية وتختارَ الأنسبَ لكلّ استخدامٍ مع التعليل.</div><p>اكتمل عِقدُ دانة! 🦪🦪🦪🦪</p>'
+     : '<div class="fb hint">لم يتحقّق المحكّ بعد (قراران من 3). خطة الدعم: ١) راجع «مخطّط الجزيرة» واقرأ التغذية الراجعة لكل مكان. ٢) تذكّر سؤالي التقييم: ما شكلُ الأرض؟ وما نوعُ الماء؟ ٣) ناقش معلّمك، ثم أعد المهمة.</div><div class="row" style="justify-content:center"><a class="btn alt" href="index.html">🔁 العودة إلى مخطّط الجزيرة</a><button class="btn" onclick="location.reload()">أعد المهمة</button></div>'}</div>`; }});
+</script></body></html>

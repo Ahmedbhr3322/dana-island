@@ -1,0 +1,52 @@
+/* هوية «سرّ البحرين – رحلة دانة» */
+@font-face{font-family:Tajawal;src:url(../fonts/Tajawal-Regular.ttf);font-weight:400}
+@font-face{font-family:Tajawal;src:url(../fonts/Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Tajawal;src:url(../fonts/Tajawal-ExtraBold.ttf);font-weight:800}
+:root{--sea:#0B4F6C;--turq:#1FA4A9;--sand:#F2D49B;--palm:#5B8C3A;--rock:#8C5A3C;--pearl:#FBF8F1;--coral:#E8735A;--ink:#1d2b36;
+--shore:#E8A33D;--sail:#1FA4A9;--diver:#3D5A98;--goal:#E8735A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pearl);color:var(--ink);font-family:Tajawal,"Noto Naskh Arabic",sans-serif;font-size:19px;line-height:1.7}
+body{direction:rtl;text-align:right;min-height:100vh;background:linear-gradient(180deg,#DCF1F5 0,#FBF8F1 260px)}
+a{color:var(--sea)}
+.top{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:var(--sea);color:#fff;position:sticky;top:0;z-index:20}
+.top a{color:#fff;text-decoration:none;font-weight:700}
+.top .brand{font-weight:800;font-size:1.05rem}
+.top .sp{flex:1}
+.necklace{display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:30px}
+.necklace span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);display:inline-block}
+.necklace span.on{background:radial-gradient(circle at 35% 35%,#fff,#efe6d2 60%,#cfc3a6);box-shadow:0 0 6px #fff}
+main{max-width:980px;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem;margin:.3rem 0;color:var(--sea);font-weight:800}
+h2{font-size:1.25rem;color:var(--sea);margin:.8rem 0 .3rem}
+.card{background:#fff;border-radius:18px;padding:1rem 1.2rem;box-shadow:0 4px 16px rgba(11,79,108,.10);margin:.8rem 0}
+.dana{display:flex;gap:.8rem;align-items:center;background:#fff7ec;border:2px dashed var(--shore);border-radius:18px;padding:.6rem .9rem;margin:.8rem 0}
+.dana img{width:86px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:14px;padding:.65rem 1.1rem;font:inherit;font-weight:700;cursor:pointer;background:var(--sea);color:#fff;text-decoration:none;min-height:48px}
+.btn.alt{background:#fff;color:var(--sea);border:2px solid var(--sea)}
+.btn.coral{background:var(--coral)}.btn.turq{background:var(--turq)}.btn.sand{background:var(--shore)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.say{background:#fff;border:2px solid var(--turq);color:var(--turq);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.1rem;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.tag{display:inline-block;border-radius:20px;padding:0 .7rem;font-size:.85rem;font-weight:700;color:#fff}
+.t-shore{background:var(--shore)}.t-sail{background:var(--sail)}.t-diver{background:var(--diver)}.t-goal{background:var(--goal)}
+.fb{border-radius:14px;padding:.6rem .9rem;margin-top:.6rem;font-weight:700}
+.fb.ok{background:#e4f6e5;border-right:6px solid #3aa655}
+.fb.no{background:#fdecea;border-right:6px solid #d9534f}
+.fb.hint{background:#fff7df;border-right:6px solid #e8a33d}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #cfe0e6;padding:.4rem .6rem;vertical-align:top}
+th{background:#e7f4f7;color:var(--sea)}
+/* quiz engine */
+.qbox .qimg{max-width:280px;width:100%;display:block;margin:.4rem auto;border-radius:14px}
+.qopts{display:grid;gap:.6rem;margin-top:.6rem}
+.qopt{text-align:right;background:#fff;border:2px solid #cfe0e6;border-radius:14px;padding:.7rem .9rem;font:inherit;cursor:pointer;min-height:52px}
+.qopt:hover{border-color:var(--turq)}
+.qopt.sel{border-color:var(--sea);background:#eaf5f8}
+.qopt.right{border-color:#3aa655;background:#e4f6e5}.qopt.wrong{border-color:#d9534f;background:#fdecea}
+.progress{height:12px;background:#e3eef2;border-radius:8px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--sea));transition:width .3s}
+.big{font-size:2.2rem;font-weight:800;color:var(--sea)}
+.center{text-align:center}
+.muted{color:#5b6b75;font-size:.9rem}
+@media (max-width:600px){html,body{font-size:17px}.dana img{width:64px}}

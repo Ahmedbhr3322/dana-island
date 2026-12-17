@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محطة البوصلة – الاختبار التشخيصي</title><link rel="stylesheet" href="../assets/css/theme.css"></head>
+<body><main>
+<h1>🧭 محطة البوصلة: ماذا أعرف عن اليابسة والماء؟</h1>
+<div id="intro">
+ <div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>قبل أن نُبحر، تحتاج البوصلة أن تعرف ما تعرفه أنت! أجب عن <b>20 سؤالًا</b>، وكل سؤال له <b>5 درجات</b> (المجموع 100). لا تقلق، هذا ليس امتحانًا؛ إنه يساعد البوصلة على اختيار المسار المناسب لك.</div><button class="say" data-say="قبل أن نبحر تحتاج البوصلة أن تعرف ما تعرفه أنت. أجب عن عشرين سؤالا. اضغط زر السماعة لتسمع أي سؤال.">🔊</button></div>
+ <div class="card"><b>كيف أجيب؟</b><ol><li>اقرأ السؤال أو اضغط 🔊 لتسمعه.</li><li>اختر إجابة واحدة، ثم اضغط «التالي».</li><li>في النهاية تظهر درجتك والمسار المناسب لك.</li></ol>
+ <div class="row"><button class="btn coral" id="start">ابدأ الاختبار ⬅</button><span id="gf"></span></div></div>
+</div>
+<div id="quiz"></div><div id="result"></div>
+</main>
+<script type="module">
+import {header, runQuiz, addPearl, bindSay, esc, tone} from '../assets/js/common.js';
+import {GOOGLE_FORM_URL} from '../assets/js/config.js';
+header('الاختبار التشخيصي'); bindSay();
+if (GOOGLE_FORM_URL) document.getElementById('gf').innerHTML = `<a class="btn alt" href="${GOOGLE_FORM_URL}" target="_blank">النسخة نفسها على Google Forms</a>`;
+const D = await (await fetch('../data/diagnostic.json')).json();
+const paths = {shore:{name:'🐚 مسار الشاطئ',cls:'sand',href:'../shore/index.html',msg:'سنبدأ من الشاطئ: نتعرّف أشكال اليابسة والماء خطوةً خطوة، ومعك دانة في كل خطوة.'},
+ sail:{name:'⛵ مسار الشراع',cls:'turq',href:'../sail/index.html',msg:'أنت تعرف الكثير! سنرفع الشراع ونقارن بين أشكال اليابسة ونقرأ الخرائط من فوق الجزيرة.'},
+ diver:{name:'🤿 مسار الغوّاص',cls:'',href:'../diver/index.html',msg:'ممتاز! أنت جاهز للغوص إلى أعماق جديدة واكتشاف كنوز معرفية لم تتعلمها بعد.'}};
+document.getElementById('start').onclick = () => {
+ document.getElementById('intro').hidden = true;
+ runQuiz(document.getElementById('quiz'), {mode:'diagnostic', badge:'محطة البوصلة',
+  questions: D.questions.map(q => ({...q, img: q.img ? `../assets/img/${q.img}.svg` : null})),
+  onFinish(r){
+   document.getElementById('quiz').innerHTML=''; tone(true);
+   const score = r.correct * D.points_per_question;
+   const route = D.routing.find(x => score <= x.max); const p = paths[route.path];
+   try{localStorage.setItem('dana_diag', JSON.stringify({score, path:route.path, at:Date.now()}));}catch(e){}
+   addPearl('diag');
+   const bySkill = {}; r.answers.forEach(a => { (bySkill[a.skill] ||= {ok:0,n:0}); bySkill[a.skill].n++; if (a.ok) bySkill[a.skill].ok++; });
+   const rows = Object.entries(D.skills).map(([k,v]) => { const s=bySkill[k]||{ok:0,n:0}; const m = s.ok===s.n;
+     return `<tr><td>${k}</td><td>${esc(v)}</td><td class="center">${s.ok} / ${s.n}</td><td class="center">${m?'✔ متمكّن':'✘ يحتاج تعلّمًا'}</td></tr>`; }).join('');
+   document.getElementById('result').innerHTML = `<div class="card center"><div>درجتك</div><div class="big">${score} / 100</div>
+    <p>${esc(p.msg)}</p><a class="btn ${p.cls}" style="${route.path==='diver'?'background:var(--diver)':''}" href="${p.href}">انطلق إلى ${p.name} ⬅</a>
+    <p class="muted">قاعدة البوصلة: أقل من 25 ← الشاطئ | من 25 إلى 75 ← الشراع | أكثر من 75 ← الغوّاص</p></div>
+    <div class="card"><h2>تقرير المهارات (لك ولمعلمك)</h2><table><tr><th>الرمز</th><th>المهارة السابقة الفرعية</th><th>إجاباتك الصحيحة</th><th>الحالة</th></tr>${rows}</table>
+    <p class="muted">يمكنك مراجعة أي مسار آخر: <a href="../shore/index.html">الشاطئ</a> | <a href="../sail/index.html">الشراع</a> | <a href="../diver/index.html">الغوّاص</a></p></div>`;
+  }});
+};
+</script></body></html>

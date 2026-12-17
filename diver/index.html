@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار الغوّاص – كنوز الساحل (WebAR)</title><link rel="stylesheet" href="../assets/css/theme.css"><link rel="stylesheet" href="../assets/css/ar.css">
+<script type="module" src="../lib/model-viewer.min.js"></script></head>
+<body><main>
+<span class="tag t-diver">المسار الثالث – المستوى المرتفع (إثراء)</span>
+<h1>🤿 مسار الغوّاص: كنوزُ الساحل في الواقع المعزز</h1>
+<div class="dana"><img src="../assets/img/dana.svg" alt="دانة"><div>أنت غوّاصٌ ماهر! سنكتشف <b>5 كنوز معرفية جديدة</b> لم تدرسها بعد. ضع نموذج الساحل على طاولتك بزر <b>«📱 شاهِد في غرفتك»</b> وتجوّل حوله، ثم اضغط على كل كنز 💎 لتضيفه إلى دفتر الغوّاص.</div>
+<button class="say" data-say="أنت غواص ماهر. سنكتشف خمسة كنوز معرفية جديدة. ضع نموذج الساحل على طاولتك وتجول حوله ثم اضغط على كل كنز.">🔊</button></div>
+<model-viewer id="mv" src="../models/coast.glb" alt="نموذج ثلاثي الأبعاد لساحل فيه شبه جزيرة وخليج وأرخبيل وهضبة وعين ماء عذب" camera-controls touch-action="pan-y"
+ ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-orbit="15deg 52deg 2.2m" camera-target="0.14m 0m 0m" shadow-intensity="1" exposure="1.05">
+ <button slot="ar-button" class="arbtn">📱 شاهِد في غرفتك (AR)</button>
+ <div class="ov" id="card"><h3>💎 اضغط على أي كنز في النموذج</h3><span id="count">الكنوز المكتشفة: 0 / 5</span></div>
+</model-viewer>
+<div class="card" id="book"><h2>📓 دفتر الغوّاص</h2><table><tr><th>الكنز (المفهوم الجديد)</th><th>معناه</th><th>مثال من البحرين</th></tr><tbody id="rows"></tbody></table></div>
+<div class="card" id="expert" hidden><h2>🏅 مهمة الغوّاص الخبير</h2>
+ <p>اكتب جملةً واحدةً تصف فيها <b>البحرين</b> مستخدمًا كنزين على الأقل من كنوزك الجديدة.</p>
+ <textarea id="txt" rows="3" style="width:100%;font:inherit;border-radius:12px;padding:.5rem;border:2px solid #cfe0e6" placeholder="مثال: البحرين ……… تقع في ………"></textarea>
+ <div class="row"><button class="btn" id="chk">تحقّق من جملتي</button><a class="btn" style="background:var(--diver)" href="quiz.html">تحدّي الغوّاص (التقييم) ⬅</a></div><div id="fbx"></div></div>
+<p class="muted">💡 إن لم يظهر زرّ الواقع المعزز، فجهازك لا يدعمه؛ يمكنك تدوير النموذج بإصبعك واستكمال المهمة. يعمل الواقع المعزز في متصفح كروم على أندرويد، ومتصفح سفاري على آيفون وآيباد.</p>
+</main>
+<script type="module">
+import {header, bindSay, speak, tone, esc} from '../assets/js/common.js';
+header('مسار الغوّاص'); bindSay();
+const T = {
+ peninsula:{n:'شِبهُ الجزيرة',e:'🏖️',d:'جزءٌ من اليابسة يحيطُ به الماءُ من ثلاثِ جهات، ويتّصلُ باليابسةِ من جهةٍ واحدة.',b:'شبهُ الجزيرةِ العربية التي تقعُ بالقربِ منها البحرين.'},
+ gulf:{n:'الخليج',e:'🌊',d:'جزءٌ من البحرِ يمتدُّ داخلَ اليابسة.',b:'تقعُ البحرين في الخليجِ العربي.'},
+ archipelago:{n:'الأرخبيل',e:'🏝️',d:'مجموعةٌ من الجزرِ المتقاربة.',b:'تتكوّنُ مملكةُ البحرين من مجموعةٍ من الجزر.'},
+ plateau:{n:'الهَضَبة',e:'🟫',d:'أرضٌ مرتفعةٌ سطحُها مستوٍ يشبهُ الطاولة.',b:'تختلف عن الجبل لأن قمّتها مستوية لا حادّة.'},
+ spring:{n:'عينُ الماءِ العذبِ تحت البحر',e:'💧',d:'ماءٌ عذبٌ يخرجُ من قاعِ البحرِ المالح.',b:'يُروى أنّ غوّاصي اللؤلؤ في البحرين كانوا يملؤون قِرَبَهم منها، ومن التفسيرات الشائعة لاسم «البحرين» وجودُ الماءِ العذبِ والماءِ المالح.'}};
+const mv=document.getElementById('mv'), found=new Set();
+const H = await (await fetch('../models/coast_hotspots.json')).json();
+for (const [k,t] of Object.entries(T)) { const b=document.createElement('button'); b.className='hs'; b.slot='hotspot-'+k; b.dataset.position=H[k].join(' ')+''; b.dataset.normal='0 1 0'; b.textContent='💎'; b.onclick=()=>open(k,b); mv.appendChild(b); }
+function open(k,b){ const t=T[k]; tone(true); b.textContent=t.e+' '+t.n; b.classList.add('done');
+ document.getElementById('card').innerHTML=`<h3>${t.e} ${t.n}</h3><div>${t.d}</div><div class="muted">🇧🇭 ${t.b}</div><div class="row"><button class="say" data-say="${esc(t.n+'. '+t.d+' '+t.b)}">🔊</button><span id="count"></span></div>`; bindSay(document.getElementById('card'));
+ speak(t.n+'. '+t.d);
+ if(!found.has(k)){ found.add(k); document.getElementById('rows').insertAdjacentHTML('beforeend',`<tr><td><b>${t.e} ${t.n}</b></td><td>${t.d}</td><td>${t.b}</td></tr>`); }
+ document.getElementById('count').textContent=`الكنوز المكتشفة: ${found.size} / 5`;
+ if(found.size===5){ document.getElementById('expert').hidden=false; } }
+document.getElementById('chk').onclick=()=>{ const s=document.getElementById('txt').value; const used=['جزيرة','جزر','أرخبيل','الخليج','خليج','شبه','هضبة','عين','عذب'].filter(w=>s.includes(w));
+ const fb=document.getElementById('fbx');
+ if(s.trim().length<10){ fb.innerHTML='<div class="fb hint">💡 اكتب جملةً كاملة عن البحرين.</div>'; return; }
+ if(new Set(used.map(w=>w.replace('جزر','أرخبيل'))).size>=2){ tone(true); fb.innerHTML='<div class="fb ok">✔ جملةٌ رائعة استخدمتَ فيها مفاهيمَ جديدة. شاركها مع معلّمك وزملائك!</div>'; }
+ else fb.innerHTML='<div class="fb hint">💡 حاول أن تستخدم كنزين: مثلًا «الأرخبيل» و«الخليج».</div>'; };
+</script></body></html>
