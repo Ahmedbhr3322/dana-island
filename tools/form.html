@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سكربت نموذج Google – الاختبار التشخيصي</title><link rel="stylesheet" href="../assets/css/theme.css">
+<style>main{max-width:760px;margin:auto;padding:1rem}textarea{width:100%;height:220px;direction:ltr;font:13px monospace}ol li{margin:.4rem 0}.btn{font-size:1.1rem}</style></head>
+<body><main><h1>إنشاء نموذج Google للاختبار التشخيصي</h1>
+<ol><li>اضغط <b>نسخ السكربت</b> أدناه.</li>
+<li>افتح <a href="https://script.google.com/home/projects/create" target="_blank">script.google.com (مشروع جديد)</a> بحسابك في Google.</li>
+<li>احذف الكود الموجود، والصق السكربت، ثم اضغط حفظ 💾.</li>
+<li>تأكد أن الدالة المختارة <b>createDiagnosticForm</b> ثم اضغط <b>تشغيل ▶ (Run)</b>، ووافق على الأذونات (Review permissions ← حسابك ← Advanced ← Go to … ← Allow).</li>
+<li>في <b>سجل التنفيذ (Execution log)</b> انسخ «رابط التلميذ» الذي يبدأ بـ https://docs.google.com/forms/ وأرسله.</li></ol>
+<p><button class="btn" id="cp">📋 نسخ السكربت</button> <span id="st"></span></p>
+<textarea id="code" readonly>جارٍ التحميل…</textarea></main>
+<script>
+fetch('google_form_script.txt').then(r=>r.text()).then(t=>{document.getElementById('code').value=t;});
+document.getElementById('cp').onclick=async()=>{const ta=document.getElementById('code'),st=document.getElementById('st');
+ try{await navigator.clipboard.writeText(ta.value);st.textContent='✅ تم النسخ';}catch(e){ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);st.textContent=document.execCommand('copy')?'✅ تم النسخ':'حدّد النص يدويًّا وانسخه';}};
+</script></body></html>
