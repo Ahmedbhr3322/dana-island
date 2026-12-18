@@ -7,7 +7,7 @@
 <script type="module">
 import {header, runQuiz, addPearl, tone} from '../assets/js/common.js';
 header('تقييم الهدف'); const F = await (await fetch('../data/final.json')).json();
-runQuiz(document.getElementById('quiz'), {mode:'formative', badge:F.title, questions:F.questions.map(q=>({...q, img:`../assets/img/${q.img}.svg`, alt:'خريطة جزيرة النخلة: أ قمة جبل، ب سهل قرب النهر، ج بحيرة، د تلال، هـ ساحل المحيط'})),
+runQuiz(document.getElementById('quiz'), {mode:'formative', badge:F.title, questions:F.questions.map(q=>({...q, img:`../assets/img/${q.img}.jpg`, alt:'خريطة جزيرة النخلة: أ قمة جبل، ب سهل قرب النهر، ج بحيرة، د تلال، هـ ساحل المحيط'})),
  onFinish(r){ document.getElementById('quiz').innerHTML=''; const ok=r.correct>=F.pass;
   try{localStorage.setItem('dana_final', JSON.stringify({correct:r.correct}))}catch(e){}
   if(ok){ addPearl('final'); tone(true); }

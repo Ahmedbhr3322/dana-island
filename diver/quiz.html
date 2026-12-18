@@ -8,7 +8,7 @@ import {header, runQuiz, addPearl, tone} from '../assets/js/common.js';
 header('🤿 تحدّي الغوّاص');
 const A = (await (await fetch('../data/assessments.json')).json())['diver'];
 runQuiz(document.getElementById('quiz'), {mode:'formative', badge:A.title,
- questions:A.questions.map(q=>({...q, img:q.img?`../assets/img/${q.img}${(/^(mountain|hills|valley|plain|river|lake|stream|rain|ocean|dolphin|ship|plant|glass)$/.test(q.img)?'.jpg':'.svg')}`:null})),
+ questions:A.questions.map(q=>({...q, img:q.img?`../assets/img/${q.img}${(/^(mountain|hills|valley|plain|river|lake|stream|rain|ocean|dolphin|ship|plant|glass|colormap|globe|island|twosides|palm_island_map)$/.test(q.img)?'.jpg':'.svg')}`:null})),
  onFinish(r){ document.getElementById('quiz').innerHTML=''; const pass = r.correct >= A.pass;
   const miss = r.answers.map((a,i)=>a.ok?null:i+1).filter(Boolean);
   if(pass){ addPearl('diver'); tone(true); }
