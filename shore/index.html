@@ -2,7 +2,7 @@
 <title>مسار الشاطئ – صناديق دانة</title><link rel="stylesheet" href="../assets/css/theme.css">
 <style>
 .cardimg{background:#fff;border:3px solid #e3d3b0;border-radius:16px;padding:6px;cursor:pointer;text-align:center;transition:.2s}
-.cardimg img{width:100%;border-radius:12px;display:block}
+.cardimg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .cardimg.sel,.word.sel{border-color:var(--sea);box-shadow:0 0 0 4px rgba(31,164,169,.35)}
 .cardimg.done,.word.done{border-color:#3aa655;opacity:.75;cursor:default}
 .word{background:#fff7ec;border:3px solid var(--shore);border-radius:14px;padding:.6rem;font-weight:800;font-size:1.2rem;text-align:center;cursor:pointer}
@@ -62,7 +62,7 @@ const LF = [{k:'mountain',n:'جبل',d:'الجبلُ منطقةٌ مرتفعةٌ
  {k:'plain',n:'سهل',d:'السهلُ منطقةٌ منبسطةٌ وواسعة، قد تمتدُّ عدّةَ كيلومترات.'},
  {k:'valley',n:'وادٍ',d:'الوادي أرضٌ منخفضةٌ بين الجبالِ والتلال.'}];
 const mix = a => a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-$('#pics').innerHTML = mix(LF).map(x=>`<div class="cardimg" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}.svg" alt="صورة شكل من أشكال اليابسة"></div>`).join('');
+$('#pics').innerHTML = mix(LF).map(x=>`<div class="cardimg" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}${/^(mountain|hills|valley|plain|river|lake|stream|rain|ocean|dolphin|ship|plant|glass)$/.test(x.k)?'.jpg':'.svg'}" alt="صورة شكل من أشكال اليابسة"></div>`).join('');
 $('#words').innerHTML = mix(LF).map(x=>`<div class="word" data-k="${x.k}" role="button" tabindex="0">${x.n}</div>`).join('');
 let selPic=null, matched=0, miss1=0;
 function match(k){ const x=LF.find(l=>l.k===k);
@@ -79,7 +79,7 @@ $('#demo').onclick=()=>{ const k=LF.find(l=>!document.querySelector(`.cardimg[da
 $('#hint1').onclick=()=>{ const t='تذكّر: الجبل عالٍ جدًّا وقمّتُه حادّة، والتلالُ أقلُّ ارتفاعًا، والسهلُ منبسط، والوادي منخفضٌ بين الجبال.'; $('#fb1').innerHTML=`<div class="fb hint">💡 ${t}</div>`; speak(t); };
 // ----- L2 sorting -----
 const W = [{k:'river',n:'نهر',t:'fresh'},{k:'lake',n:'بحيرة',t:'fresh'},{k:'stream',n:'جدول',t:'fresh'},{k:'rain',n:'ماء المطر',t:'fresh'},{k:'ocean',n:'محيط',t:'salt'},{k:'dolphin',n:'بيت الدلفين',t:'salt'}];
-$('#items').innerHTML = mix(W).map(x=>`<div class="item" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}.svg" alt="${x.n}">${x.n}</div>`).join('');
+$('#items').innerHTML = mix(W).map(x=>`<div class="item" data-k="${x.k}" role="button" tabindex="0"><img src="../assets/img/${x.k}${/^(mountain|hills|valley|plain|river|lake|stream|rain|ocean|dolphin|ship|plant|glass)$/.test(x.k)?'.jpg':'.svg'}" alt="${x.n}">${x.n}</div>`).join('');
 let selW=null, sorted=0;
 document.querySelectorAll('.item').forEach(it=>it.onclick=()=>{ document.querySelectorAll('.item').forEach(x=>x.classList.remove('sel')); it.classList.add('sel'); selW=it; });
 ['fresh','salt'].forEach(j=>$('#'+j).onclick=()=>{ if(!selW)return; const x=W.find(w=>w.k===selW.dataset.k);

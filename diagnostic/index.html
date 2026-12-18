@@ -21,7 +21,7 @@ const paths = {shore:{name:'🐚 مسار الشاطئ',cls:'sand',href:'../shor
 document.getElementById('start').onclick = () => {
  document.getElementById('intro').hidden = true;
  runQuiz(document.getElementById('quiz'), {mode:'diagnostic', badge:'محطة البوصلة',
-  questions: D.questions.map(q => ({...q, img: q.img ? `../assets/img/${q.img}.svg` : null})),
+  questions: D.questions.map(q => ({...q, img: q.img ? `../assets/img/${q.img}${(/^(mountain|hills|valley|plain|river|lake|stream|rain|ocean|dolphin|ship|plant|glass)$/.test(q.img)?'.jpg':'.svg')}` : null})),
   onFinish(r){
    document.getElementById('quiz').innerHTML=''; tone(true);
    const score = r.correct * D.points_per_question;
